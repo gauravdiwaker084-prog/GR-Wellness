@@ -1,0 +1,64 @@
+{
+  "brand": "GR Wellnes",
+  "headline": "Slow down. Breathe. Feel well again.",
+  "intro": "Simple, personal care for your body and mind.",
+  "email": "hello@example.com",
+  "about": "We help busy people build calm, healthy habits that last. No crash plans and no pressure, only steady care that fits your day.",
+  "services": [
+    {
+      "name": "Yoga and breathing",
+      "text": "Gentle guided sessions to ease stiffness and settle a busy mind."
+    },
+    {
+      "name": "Nutrition guidance",
+      "text": "Practical food habits built around what you already cook and enjoy."
+    },
+    {
+      "name": "Relaxation therapy",
+      "text": "Quiet, unhurried time to release tension and rest properly."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Tell us about you",
+      "text": "Share your routine and what you want to feel better about."
+    },
+    {
+      "name": "Get your plan",
+      "text": "We suggest a few small changes that suit your life."
+    },
+    {
+      "name": "Keep going",
+      "text": "We check in and adjust the plan as you progress."
+    }
+  ],
+  "product": {
+    "name": "Kansha Vati",
+    "text": "A handheld massager that helps massage the body and provide relief.",
+    "image": "/kansha-vati.jpg",
+    "price": "₹1,800",
+    "phone": "9653243095",
+    "specs": [
+      [
+        "Type",
+        "Electric handheld body massager"
+      ],
+      [
+        "Massage head",
+        "Gold-coloured dome with small raised nodes"
+      ],
+      [
+        "In the photo",
+        "Massager and an extra gold-coloured dome cap"
+      ],
+      [
+        "Body",
+        "White and purple with a grip handle"
+      ],
+      [
+        "Power",
+        "Corded, two-pin plug"
+      ]
+    ]
+  }
+}
