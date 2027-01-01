@@ -31,7 +31,7 @@ const groups = [
   {n:'Vibration Plate',t:'Compact plate with auto programs and remote control.',i:['/vibration-plate.jpg'],p:'Price on request',w:ask},
   {n:'Standing Vibration Massage Machine',t:'Standing machine with handles and straps.',i:['/crazy-fit.jpg'],p:'Price on request',w:ask}]]];
 %>
-<header><a class="logo" href="#top"><b>GR</b> Wellness</a>
+<header><a class="logo" href="#top"><svg style="width:190px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" role="img" aria-label="GR Wellness"><circle cx="50" cy="50" r="46" fill="#c9a46a"/><text x="50" y="66" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="#173025">GR</text><path d="M72 14C90 6 98 12 98 12C96 28 84 32 72 28Z" fill="#6fae6a"/><text x="112" y="66" font-family="Georgia,serif" font-size="50" fill="#fff">Wellness</text></svg></a>
 <nav><% groups.forEach(g => { %><a href="#<%= g[0] %>"><%= g[1] %></a><% }) %><a href="#founder">Founder</a><a href="#contact">Contact</a></nav></header>
 <section class="banner"><h1>Relax at home with GR Wellness</h1><p>Massagers and wellness machines for you and your family.</p><a class="btn" href="#massagers">Shop now</a><a class="btn" href="https://wa.me/91<%= ph %>">Order on WhatsApp</a></section>
 <section class="cats"><% groups.forEach(g => { %><a href="#<%= g[0] %>"><%= g[1] %></a><% }) %></section>
