@@ -1,62 +1,50 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title><%= brand %></title>
-<meta name="description" content="<%= intro %>">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
-<style>.founder{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:center;text-align:center;padding-block:32px}.founder img{width:132px;aspect-ratio:35/45;object-fit:cover;background:#fff;border:1px solid #c9a46a;border-radius:6px}.founder div{max-width:60ch}.founder blockquote{margin:0 0 12px}</style>
-</head>
-<body>
-<header>
-  <a class="logo" href="#top"><%= brand %></a>
-  <nav><a href="#about">About</a><a href="#product">Kansha Vati</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
-</header>
-<main id="top">
-  <section class="founder">
-    <img src="/founder.jpg" alt="Gaurav Diwaker, Founder of GR Wellness">
-    <div>
-      <blockquote>“Welcome to GR Wellness. I started with one simple belief: taking care of yourself should be easy. Every day we give time to work and family, and our own body often comes last. I want to help you take a few calm minutes for yourself. If you have any question, call or message us. Your trust matters most to me.”</blockquote>
-      <p class="sign"><strong>Gaurav Diwaker</strong><br>Founder, GR Wellness</p>
-    </div>
-  </section>
-  <section class="hero">
-    <div class="sun" aria-hidden="true"></div>
-    <h1><%= headline %></h1>
-    <p><%= intro %></p>
-    <a class="btn" href="#contact">Book a visit</a>
-  </section>
-  <section id="about" class="about"><p><%= about %></p></section>
-  <section id="product" class="product">
-    <img src="<%= product.image %>" alt="<%= product.name %> massager with its gold dome cap">
-    <div>
-      <h2><%= product.name %></h2>
-      <p><%= product.text %></p>
-      <dl><% product.specs.forEach(([k, v]) => { %><dt><%= k %></dt><dd><%= v %></dd><% }) %></dl>
-      <p class="price"><%= product.price %></p>
-      <a class="btn" href="tel:+91<%= product.phone %>">Call <%= product.phone %></a>
-    </div>
-  </section>
-  <section id="services">
-    <h2>What we offer</h2>
-    <% services.forEach(s => { %>
-    <article><h3><%= s.name %></h3><p><%= s.text %></p></article>
-    <% }) %>
-  </section>
-  <section>
-    <h2>How it works</h2>
-    <ol><% steps.forEach(s => { %><li><h3><%= s.name %></h3><p><%= s.text %></p></li><% }) %></ol>
-  </section>
-  <section id="contact" class="contact">
-    <h2>Start with one conversation.</h2>
-    <a class="btn" href="mailto:<%= email %>">Email us</a>
-  </section>
-</main>
-<footer>© <%= new Date().getFullYear() %> <%= brand %></footer>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="/main.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GR Wellness | Massagers and Wellness Machines</title>
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font:16px/1.6 system-ui,sans-serif;background:#faf7f1;color:#222}
+header{position:sticky;top:0;z-index:5;background:#173025;color:#fff;padding:12px 5%;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+.logo{font:700 1.6rem Georgia,serif;letter-spacing:.03em}.logo b{color:#c9a46a}
+nav{display:flex;flex-wrap:wrap;gap:16px}a{color:inherit;text-decoration:none}
+section{padding:48px 5%}h1{font:400 clamp(2rem,6vw,3.6rem)/1.15 Georgia,serif}h2{font:400 2rem Georgia,serif;margin-bottom:24px;text-align:center}
+.banner{background:#173025;color:#fff;text-align:center;padding-block:64px}.banner p{margin:16px 0 24px}
+.btn{display:inline-block;background:#8a5a2b;color:#fff;padding:11px 24px;border-radius:6px;margin:4px}
+.cats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;background:#ece0cb;padding-block:20px}.cats a{background:#fff;padding:10px 22px;border-radius:99px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,340px));gap:24px;justify-content:center}
+.card{background:#fff;border:1px solid #ece0cb;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.card img,.slides{width:100%;aspect-ratio:1}.card img{object-fit:contain}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.slides img{flex:0 0 100%;scroll-snap-align:start}
+.price{font-size:1.3rem;font-weight:700;color:#8a5a2b}.note{font-size:.85rem}.act{margin-top:auto}
+.founder{text-align:center;background:#fff}.founder img{width:132px;aspect-ratio:35/45;object-fit:cover;border:1px solid #c9a46a;border-radius:6px}.founder blockquote,.about p{max-width:60ch;margin:16px auto}
+.about{text-align:center;background:#ece0cb}footer{background:#173025;color:#fff;text-align:center;padding:32px 5% 90px}
+.wa{position:fixed;right:16px;bottom:16px;background:#146c43;color:#fff;padding:12px 22px;border-radius:99px}
+</style></head><body id="top">
+<%
+const ph = product.phone;
+const ask = 'Ask a doctor before use if you are pregnant, have a pacemaker or heart condition, or had recent surgery.';
+const groups = [
+ ['massagers','Massagers',[
+  {n:product.name,t:'Handheld body massager. Swipe the photo to see more colours.',i:['/kansha-vati.jpg','/kansha-vati-black.jpg','/kansha-vati-gray.jpg','/kansha-vati-pink.jpg'],p:product.price},
+  {n:'Wireless Knee Massager',t:'Comes with a user manual and USB cable.',i:['/knee-massager.jpg'],p:'Price on request'}]],
+ ['machines','Fitness Machines',[
+  {n:'Vibration Plate',t:'Compact plate with auto programs and remote control.',i:['/vibration-plate.jpg'],p:'Price on request',w:ask},
+  {n:'Standing Vibration Massage Machine',t:'Standing machine with handles and straps.',i:['/crazy-fit.jpg'],p:'Price on request',w:ask}]]];
+%>
+<header><a class="logo" href="#top"><b>GR</b> Wellness</a>
+<nav><% groups.forEach(g => { %><a href="#<%= g[0] %>"><%= g[1] %></a><% }) %><a href="#founder">Founder</a><a href="#contact">Contact</a></nav></header>
+<section class="banner"><h1>Relax at home with GR Wellness</h1><p>Massagers and wellness machines for you and your family.</p><a class="btn" href="#massagers">Shop now</a><a class="btn" href="https://wa.me/91<%= ph %>">Order on WhatsApp</a></section>
+<section class="cats"><% groups.forEach(g => { %><a href="#<%= g[0] %>"><%= g[1] %></a><% }) %></section>
+<% groups.forEach(g => { %><section id="<%= g[0] %>"><h2><%= g[1] %></h2><div class="grid">
+<% g[2].forEach(x => { %><article class="card">
+<div class="slides"><% x.i.forEach(src => { %><img src="<%= src %>" alt="<%= x.n %>" loading="lazy"><% }) %></div>
+<h3><%= x.n %></h3><p><%= x.t %></p><p class="price"><%= x.p %></p><% if (x.w) { %><p class="note"><%= x.w %></p><% } %>
+<div class="act"><a class="btn" href="tel:+91<%= ph %>">Call</a><a class="btn" href="https://wa.me/91<%= ph %>?text=<%= encodeURIComponent('Hello, I want to know about ' + x.n) %>">WhatsApp</a></div>
+</article><% }) %></div></section><% }) %>
+<section id="founder" class="founder"><h2>From our Founder</h2><img src="/founder.jpg" alt="Gaurav Diwaker">
+<blockquote>“Welcome to GR Wellness. I started with one simple belief: taking care of yourself should be easy. Every day we give time to work and family, and our own body often comes last. I want to help you take a few calm minutes for yourself. If you have any question, call or message us. Your trust matters most to me.”</blockquote>
+<p><strong>Gaurav Diwaker</strong><br>Founder, GR Wellness</p></section>
+<section class="about"><h2>About GR Wellness</h2><p><%= about %></p></section>
+<footer id="contact"><h2>Contact us</h2><a class="btn" href="tel:+91<%= ph %>">Call <%= ph %></a><a class="btn" href="https://wa.me/91<%= ph %>">WhatsApp</a><p>© <%= new Date().getFullYear() %> GR Wellness</p></footer>
+<a class="wa" href="https://wa.me/91<%= ph %>">WhatsApp</a>
+</body></html>
