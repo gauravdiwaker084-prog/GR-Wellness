@@ -16,7 +16,7 @@ section{padding:48px 5%}h1{font:400 clamp(2rem,6vw,3.6rem)/1.15 Georgia,serif}h2
 .card img,.slides{width:100%;aspect-ratio:1}.card img{object-fit:contain}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.slides img{flex:0 0 100%;scroll-snap-align:start}
 .price{font-size:1.3rem;font-weight:700;color:#8a5a2b}.note{font-size:.85rem}.act{margin-top:auto}
-.founder{text-align:center;background:#fff}.founder img{width:132px;aspect-ratio:35/45;object-fit:cover;border:1px solid #c9a46a;border-radius:6px}.founder blockquote,.about p{max-width:60ch;margin:16px auto}
+.founder{text-align:center;background:#fff}.founder img{width:180px;aspect-ratio:35/45;object-fit:cover;border:1px solid #c9a46a;border-radius:6px}.founder blockquote,.about p{max-width:60ch;margin:16px auto}
 .about{text-align:center;background:#ece0cb}footer{background:#173025;color:#fff;text-align:center;padding:32px 5% 90px}
 .wa{position:fixed;right:16px;bottom:16px;background:#146c43;color:#fff;padding:12px 22px;border-radius:99px}
 </style></head><body id="top">
@@ -55,6 +55,9 @@ const groups = [
 %>
 <header><a class="logo" href="#top"><svg style="width:190px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" role="img" aria-label="GR Wellness"><circle cx="50" cy="50" r="46" fill="#c9a46a"/><text x="50" y="66" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="46" fill="#173025">GR</text><path d="M72 14C90 6 98 12 98 12C96 28 84 32 72 28Z" fill="#6fae6a"/><text x="112" y="66" font-family="Georgia,serif" font-size="50" fill="#fff">Wellness</text></svg></a>
 <nav><% groups.forEach(g => { %><a href="#<%= g[0] %>"><%= g[1] %></a><% }) %><a href="#founder">Founder</a><a href="#contact">Contact</a></nav></header>
+<section id="founder" class="founder"><h2>From our Founder</h2><img src="/founder.jpg" alt="Gaurav Diwaker">
+<blockquote>“Welcome to GR Wellness. I started with one simple belief: taking care of yourself should be easy. Every day we give time to work and family, and our own body often comes last. I want to help you take a few calm minutes for yourself. If you have any question, call or message us. Your trust matters most to me.”</blockquote>
+<p><strong>Gaurav Diwaker</strong><br>Founder, GR Wellness</p></section>
 <section class="banner"><h1>Relax at home with GR Wellness</h1><p>Massagers and wellness machines for you and your family.</p><a class="btn" href="#massagers">Shop now</a><a class="btn" href="https://wa.me/91<%= ph %>">Order on WhatsApp</a></section>
 <section class="cats"><% groups.forEach(g => { %><a href="#<%= g[0] %>"><%= g[1] %></a><% }) %></section>
 <% groups.forEach(g => { %><section id="<%= g[0] %>"><h2><%= g[1] %></h2><div class="grid">
@@ -63,9 +66,6 @@ const groups = [
 <h3><%= x.n %></h3><p><%= x.t %></p><p class="price"><%= x.p %></p><% if (x.w) { %><p class="note"><%= x.w %></p><% } %>
 <div class="act"><a class="btn" href="tel:+91<%= ph %>">Call</a><a class="btn" href="https://wa.me/91<%= ph %>?text=<%= encodeURIComponent('Hello, I want to know about ' + x.n) %>">WhatsApp</a></div>
 </article><% }) %></div></section><% }) %>
-<section id="founder" class="founder"><h2>From our Founder</h2><img src="/founder.jpg" alt="Gaurav Diwaker">
-<blockquote>“Welcome to GR Wellness. I started with one simple belief: taking care of yourself should be easy. Every day we give time to work and family, and our own body often comes last. I want to help you take a few calm minutes for yourself. If you have any question, call or message us. Your trust matters most to me.”</blockquote>
-<p><strong>Gaurav Diwaker</strong><br>Founder, GR Wellness</p></section>
 <section class="about"><h2>About GR Wellness</h2><p><%= about %></p></section>
 <footer id="contact"><h2>Contact us</h2><a class="btn" href="tel:+91<%= ph %>">Call <%= ph %></a><a class="btn" href="https://wa.me/91<%= ph %>">WhatsApp</a><p>© <%= new Date().getFullYear() %> GR Wellness</p></footer>
 <a class="wa" href="https://wa.me/91<%= ph %>">WhatsApp</a>
